@@ -52,6 +52,11 @@ class HybridScorer:
             column_name = component["column"]
             weight = weights[name]
 
+            if column_name not in candidates.columns:
+                raise ValueError(
+                    f"Scoring component '{name}' expects missing column '{column_name}'."
+                )
+
             candidates = candidates.withColumn(
                 column_name,
                 F.coalesce(F.col(column_name), F.lit(0.0)),

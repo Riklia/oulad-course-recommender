@@ -53,6 +53,12 @@ class RecommendationService:
                 .drop("already_seen")
             )
 
+        candidates = self._normalize_column(
+            candidates,
+            input_col="als_score",
+            output_col="als_score_normalized",
+        )
+
         scored = self.scorer.score(candidates)
 
         window = Window.partitionBy("user_idx").orderBy(F.desc("final_score"))
@@ -73,6 +79,7 @@ class RecommendationService:
                 "code_presentation",
                 "rank",
                 "als_score",
+                "als_score_normalized",
                 "popularity_score",
                 "bayesian_score",
                 "module_affinity_score",
@@ -99,4 +106,22 @@ class RecommendationService:
             .otherwise(
                 F.lit("Recommended based on the combined hybrid relevance score."),
             )
+        )
+
+    @staticmethod
+    def _normalize_column(df: DataFrame, input_col: str, output_col: str) -> DataFrame:
+        stats = df.select(
+            F.min(F.col(input_col)).alias("min_value"),
+            F.max(F.col(input_col)).alias("max_value"),
+        ).collect()[0]
+
+        min_value = stats["min_value"]
+        max_value = stats["max_value"]
+
+        if min_value is None or max_value is None or max_value == min_value:
+            return df.withColumn(output_col, F.lit(0.0))
+
+        return df.withColumn(
+            output_col,
+            (F.col(input_col) - F.lit(min_value)) / (F.lit(max_value) - F.lit(min_value)),
         )

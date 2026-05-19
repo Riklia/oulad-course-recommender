@@ -30,7 +30,7 @@ scoring:
     als:
       enabled: true
       weight: 0.60
-      column: als_score
+      column: als_score_normalized
     popularity:
       enabled: true
       weight: 0.15

@@ -86,3 +86,14 @@ def test_hybrid_scorer_raises_when_no_components_enabled():
 
     with pytest.raises(ValueError, match="At least one scoring component"):
         scorer.score(None)
+
+def test_hybrid_scorer_raises_when_component_column_is_missing(spark, hybrid_config):
+    df = spark.createDataFrame(
+        [(0.8, 0.5)],
+        ["als_score", "popularity_score"],
+    )
+
+    scorer = HybridScorer(hybrid_config)
+
+    with pytest.raises(ValueError, match="expects missing column 'bayesian_score'"):
+        scorer.score(df)
