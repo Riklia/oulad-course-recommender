@@ -80,7 +80,7 @@ def prepare_data(config: dict[str, Any]) -> None:
         spark.stop()
 
 
-def main() -> None:
+def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", default="configs/hybrid_default.yaml")
     args = parser.parse_args()
