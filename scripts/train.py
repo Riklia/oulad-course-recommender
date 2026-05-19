@@ -1,3 +1,21 @@
+"""
+Train the ALS collaborative filtering model on processed OULAD interactions.
+
+This script expects the processed tables to already exist. It loads
+`interactions.parquet`, trains an ALS model using the implicit interaction score,
+and saves the trained model.
+
+Inputs:
+    data/processed/interactions.parquet
+
+Outputs:
+    artifacts/als_model
+    artifacts/metrics.json
+
+Run:
+    python scripts/train.py --config configs/hybrid_default.yaml
+"""
+
 import argparse
 import json
 from pathlib import Path

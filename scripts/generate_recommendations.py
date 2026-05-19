@@ -1,3 +1,25 @@
+"""
+Generate top N hybrid course recommendations for all users.
+
+This script loads the trained ALS model and combines ALS candidate scores with
+course-level statistics such as popularity, Bayesian success score, and module
+affinity. The final ranking is controlled by the scoring weights defined in the
+configuration file.
+
+Inputs:
+    artifacts/als_model
+    data/processed/interactions.parquet
+    data/processed/course_stats.parquet
+    data/processed/users.parquet
+    data/processed/items.parquet
+
+Outputs:
+    data/processed/recommendations.parquet
+
+Run:
+    python scripts/generate_recommendations.py --config configs/hybrid_default.yaml
+"""
+
 import argparse
 from pathlib import Path
 from typing import Any

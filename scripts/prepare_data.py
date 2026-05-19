@@ -1,3 +1,25 @@
+"""
+Build the processed training tables from raw OULAD csv files.
+
+This script is the first step of the offline recommendation pipeline. It reads
+the original OULAD tables, aggregates student activity and assessment history,
+and converts them into a compact user-course interaction dataset.
+
+The main output is `interactions.parquet`, where each row represents one
+student-course pair. Since OULAD does not contain explicit ratings, the script
+constructs implicit interaction score from clicks, active learning days,
+assessment performance, and final course outcome.
+
+Outputs:
+    data/processed/interactions.parquet
+    data/processed/course_stats.parquet
+    data/processed/users.parquet
+    data/processed/items.parquet
+
+Run:
+    python scripts/prepare_data.py --config configs/hybrid_default.yaml
+"""
+
 import argparse
 from pathlib import Path
 from typing import Any
