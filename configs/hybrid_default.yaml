@@ -1,0 +1,50 @@
+project:
+  name: oulad-course-recommender
+  model_version: v1.0.0
+
+data:
+  raw_path: data/raw
+  processed_path: data/processed
+  logs_path: data/logs
+
+recommendation:
+  top_k: 10
+  exclude_seen: true
+  cold_start_min_interactions: 3
+
+als:
+  rank: 20
+  max_iter: 10
+  reg_param: 0.1
+  implicit_prefs: true
+  alpha: 1.0
+  seed: 42
+
+bayesian:
+  alpha: 2.0
+  beta: 5.0
+
+scoring:
+  normalize_weights: true
+  components:
+    als:
+      enabled: true
+      weight: 0.60
+      column: als_score
+    popularity:
+      enabled: true
+      weight: 0.15
+      column: popularity_score
+    bayesian:
+      enabled: true
+      weight: 0.15
+      column: bayesian_score
+    module_affinity:
+      enabled: true
+      weight: 0.10
+      column: module_affinity_score
+
+telemetry:
+  enabled: true
+  recommendation_log: data/logs/recommendation_logs.csv
+  feedback_log: data/logs/feedback_events.csv
